@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest'
 
 const repoRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
 const dshBin = join(repoRoot, 'apps/cli/lib/bin.js')
+const computerUseOff = fileURLToPath(new URL('./fixtures/computer-use-off.patch.yml', import.meta.url))
 const frontendIndex = join(repoRoot, 'apps/web/dist/index.html')
 const builtArtifactsExist = existsSync(dshBin) && existsSync(frontendIndex)
 
@@ -137,6 +138,7 @@ describe.skipIf(!builtArtifactsExist)('dsh Web profile best-effort startup', () 
     const child = execa(process.execPath, [
       dshBin,
       '--profile', 'web',
+      '--patch', computerUseOff,
       '--patch', fixture.patch,
       '--no-open',
       '--port', '0',
@@ -216,6 +218,7 @@ describe.skipIf(!builtArtifactsExist)('dsh Web profile best-effort startup', () 
       const result = await execa(process.execPath, [
         dshBin,
         '--profile', 'web',
+        '--patch', computerUseOff,
         '--patch', fixture.patch,
         '--no-open',
         '--port', '0',
@@ -270,6 +273,7 @@ describe.skipIf(!builtArtifactsExist)('dsh Web profile best-effort startup', () 
       const result = await execa(process.execPath, [
         dshBin,
         '--profile', 'web',
+        '--patch', computerUseOff,
         '--no-open',
         '--port', String(address.port),
       ], {
@@ -335,7 +339,7 @@ describe.skipIf(!builtArtifactsExist)('dsh Web profile best-effort startup', () 
     mkdirSync(home)
     writeFileSync(join(home, '.credentials.yaml'), 'version: 1\nrefs:\n  1key: sk-fixture-value\n', { mode: 0o600 })
     try {
-      const result = await execa(process.execPath, [dshBin, '--profile', 'web', '--no-open', '--port', '0'], {
+      const result = await execa(process.execPath, [dshBin, '--profile', 'web', '--patch', computerUseOff, '--no-open', '--port', '0'], {
         cwd: root,
         env: {
           ...process.env,
@@ -388,6 +392,7 @@ describe.skipIf(!builtArtifactsExist)('dsh Web profile best-effort startup', () 
       const result = await execa(process.execPath, [
         dshBin,
         '--profile', 'web',
+        '--patch', computerUseOff,
         '--patch', fixture.patch,
         '--no-open',
         '--port', '0',

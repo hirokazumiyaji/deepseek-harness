@@ -1,19 +1,39 @@
-- heading "Revisión de autorización automática" [level=3]
+- heading "Entrada de voz" [level=3]
 - text: v{{version}} Experimental
-- paragraph: "Añade el modo de acceso “Auto review”: antes de cada llamada a una herramienta, un modelo comprueba la llamada frente a lo que usted pidió; las llamadas permitidas se ejecutan de inmediato y las denegadas esperan su aprobación."
+- paragraph: Dicta con el reconocimiento en la nube de DeepSeek mediante una cuenta o una clave de API de DeepSeek, o descarga el modelo local SenseVoice.
 - status
-- switch "Habilitar Revisión de autorización automática": Habilitar
-- img "Auto review chosen in the access mode menu, and an approval request for a call it denied"
-- tablist "Revisión de autorización automática":
+- switch "Habilitar Entrada de voz": Habilitar
+- img "Voice input feature preview"
+- tablist "Entrada de voz":
   - tab "Ajustes" [selected]
 - tabpanel "Ajustes":
   - heading "Componentes" [level=4]
-  - text: 1 total
+  - text: 5 total
   - list:
     - listitem:
-      - text: "Revisión de autorización automática Añade el modo de acceso “Auto review”: antes de cada llamada a una herramienta, un modelo comprueba la llamada frente a lo que usted pidió; las llamadas permitidas se ejecutan de inmediato y las denegadas esperan su aprobación."
-      - code: auto-review
-      - code: "@deepseek-ai/dsh-experimental-auto-review"
+      - text: reconocimiento de voz Administre la transcripción de voz y seleccione un servicio de reconocimiento.
+      - code: speech-to-text
+      - code: "@deepseek-ai/dsh-experimental-speech-to-text"
+      - text: Apagado
+    - listitem:
+      - text: Local SenseReconocimiento de voz Transcribe grabaciones a texto localmente con SenseVoice.
+      - code: speech-to-text-sensevoice
+      - code: "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice"
+      - text: Apagado
+    - listitem:
+      - text: Reconocimiento en la nube de DeepSeek Transcribe grabaciones con el servicio en la nube de DeepSeek mediante el inicio de sesión en una cuenta de DeepSeek o una clave de API de DeepSeek.
+      - code: speech-to-text-deepseek
+      - code: "@deepseek-ai/dsh-speech-to-text-deepseek"
+      - text: Apagado
+    - listitem:
+      - text: Transcripción de voz API Proporcionar transcripción de voz para clientes de navegador.
+      - code: api-speech-to-text
+      - code: "@deepseek-ai/dsh-experimental-api-speech-to-text"
+      - text: Apagado
+    - listitem:
+      - text: Grabación de voz Grabe discursos e inserte texto editable en el borrador de la conversación.
+      - code: ui-voice-input
+      - code: "@deepseek-ai/dsh-experimental-client-ui-voice-input"
       - text: Apagado
 - complementary:
   - heading "Información de versión" [level=4]
@@ -23,4 +43,4 @@
   - definition: Construido en
   - term: Nombre del paquete
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-auto-review"
+    - code: "@deepseek-ai/dsh-experimental-voice-input-bundle"

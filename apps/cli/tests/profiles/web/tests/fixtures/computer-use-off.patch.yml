@@ -1,0 +1,4 @@
+# macOS and Windows compose computer use by default, and a source checkout on macOS prepares its native helper before
+# the server reports ready. These tests do not use it, so every platform starts the composition Linux ships.
+- id: ui-cua
+  disabled: true

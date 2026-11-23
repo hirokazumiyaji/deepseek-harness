@@ -109,6 +109,16 @@ const rowState = (options: {
 })
 const noRows = rowState()
 
+/** Session rows of the first section one grouping mode renders. */
+function deriveRows(
+  mode: 'workspace' | 'ungrouped' | 'flat', sessions: SessionListState, order: readonly SessionId[], state: ReturnType<typeof rowState>,
+) {
+  if (mode === 'flat') return deriveFlat(sessions, order, state, noAttention, [])
+  const workspaces = mode === 'workspace' ? [workspace('alpha', [...order])] : []
+  const expanded = view([mode === 'workspace' ? 'alpha' : UNGROUPED_KEY], order)
+  return deriveGroups(sessions, workspaces, state, noAttention, expanded)[0]!.sessions
+}
+
 describe('owningGroupKey', () => {
   it('returns the owning Workspace id or the Ungrouped key', () => {
     const workspaces = [workspace('first', ['owned'])]
@@ -148,15 +158,7 @@ describe('Session ordering', () => {
     ), sid('blank'))
     const order = pinCurrentBlank(sessions.ids, sid('blank'))
     const state = rowState({ pinned: ['pin'] })
-    const rows = mode === 'flat'
-      ? deriveFlat(sessions, order, state, noAttention, [])
-      : deriveGroups(
-        sessions,
-        mode === 'workspace' ? [workspace('alpha', order)] : [],
-        state,
-        noAttention,
-        view([mode === 'workspace' ? 'alpha' : UNGROUPED_KEY], order),
-      )[0]!.sessions
+    const rows = deriveRows(mode, sessions, order, state)
     expect(rows.map(row => row.id)).toEqual([sid('blank'), sid('pin'), sid('ordinary')])
   })
 
@@ -254,12 +256,7 @@ describe('Session ordering', () => {
     )
     const state = rowState({ pinned: ['source', 'other-pin'] })
     const order = reconcileManualOrder(sessions.ids, ['source', 'other-pin', 'ordinary'], sessions.byId, state)
-    const rows = mode === 'flat'
-      ? deriveFlat(sessions, order, state, noAttention, [])
-      : deriveGroups(
-        sessions, mode === 'workspace' ? [workspace('alpha', order)] : [], state, noAttention,
-        view([mode === 'workspace' ? 'alpha' : UNGROUPED_KEY], order),
-      )[0]!.sessions
+    const rows = deriveRows(mode, sessions, order, state)
     expect(rows.map(row => row.id)).toEqual(['source', 'other-pin', 'ordinary', 'fork'])
   })
 

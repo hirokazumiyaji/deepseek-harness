@@ -6,8 +6,8 @@ import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { experimentalBundleDescription, saveFailureShot } from './support.ts'
 
-const { version: autoReviewVersion } = JSON.parse(await readFile(
-  new URL('../../../packages/experimental/auto-review/package.json', import.meta.url), 'utf8',
+const { version: voiceInputVersion } = JSON.parse(await readFile(
+  new URL('../../../packages/experimental/voice-input-bundle/package.json', import.meta.url), 'utf8',
 )) as { version: string }
 
 it('displays Japanese plugin titles and descriptions from package metadata', async () => {
@@ -25,17 +25,17 @@ it('displays Japanese plugin titles and descriptions from package metadata', asy
   await page.goto(scaffold.authenticatedUrl)
   await page.getByRole('button', { name: 'プラグイン', exact: true }).click()
   const panel = page.locator('[data-plugin-panel]')
-  const title = panel.getByRole('button', { name: '自動認可レビュー', exact: true })
+  const title = panel.getByRole('button', { name: '音声入力', exact: true })
   await title.click()
-  const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]')
-  await detail.getByText(experimentalBundleDescription('auto-review', 'ja'), { exact: true }).first().waitFor()
+  const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-voice-input-bundle"]')
+  await detail.getByText(experimentalBundleDescription('voice-input-bundle', 'ja'), { exact: true }).first().waitFor()
   const expected = fileURLToPath(new URL('./expected/japanese-plugin-metadata/card.expected.md', import.meta.url))
   await compareOrRefreshGolden(expected,
     await captureStableAria(
       page,
-      '[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]',
+      '[data-plugin-detail="@deepseek-ai/dsh-experimental-voice-input-bundle"]',
       scaffold.workspaceCwd,
-      { replacements: [[autoReviewVersion, '{{version}}']] },
+      { replacements: [[voiceInputVersion, '{{version}}']] },
     ),
     webSnapshotMode())
   expect(tripwire.warnings).toEqual([])

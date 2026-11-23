@@ -618,7 +618,7 @@ function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderS
                 { entryKey: row.adapterNs },
               )}
               {open
-                ? renderProviderEditor({
+                && renderProviderEditor({
                   target,
                   row,
                   // A provider row that the profile patch does not override runs with what its own layer
@@ -634,8 +634,7 @@ function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderS
                   readOnly: !state.writable,
                   routingProviders,
                   onClose: (changed) => { closeEditor(changed, target) },
-                })
-                : null}
+                })}
             </li>
           )
         })}

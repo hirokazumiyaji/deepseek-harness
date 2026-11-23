@@ -103,13 +103,13 @@ describe('web e2e: plugin configuration pages', () => {
     const panel = await openPlugins()
 
     // Every page the shipped web composition exposes: the shell executor, the
-    // agent loop, subagent selection, and the DeepSeek search provider.
+    // agent loop, subagent selection, the DeepSeek search provider, and the Auto reviewer.
     await panel.getByRole('button', { name: '网页搜索与获取', exact: true }).waitFor({ timeout: 20_000 })
     const basic = panel.locator('[data-mine-group="builtin"]')
-    expect(await basic.locator('[data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
+    expect(await basic.locator('[data-plugin-item]').count()).toBe(cuaSupported ? 6 : 5)
     expect(await basic.locator('[data-plugin-item]').evaluateAll(rows => rows.map(row => row.getAttribute('data-plugin-item'))))
-      .toEqual(['subagent', 'web-search', 'agent-loop', 'shell', ...cuaSupported ? ['ui-cua'] : []])
-    for (const title of ['子智能体', '网页搜索与获取', 'Agent 循环', '终端']) {
+      .toEqual(['subagent', 'web-search', 'agent-loop', 'shell', ...cuaSupported ? ['ui-cua'] : [], 'auxiliary-model:auto-review'])
+    for (const title of ['子智能体', '网页搜索与获取', 'Agent 循环', '终端', '自动审查']) {
       expect(await basic.getByRole('button', { name: title, exact: true }).count()).toBe(1)
     }
     const shiguredo = panel.locator('[data-mine-group="shiguredo"]')

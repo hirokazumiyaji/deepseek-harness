@@ -1,6 +1,6 @@
 # Official feature preview coverage
 
-UI: English and Chinese; light and dark; 1280px and 390px. All 22 visible packages, including the 7 separately installed connectors, decode previews at 640×360 inside a 16:9 hero frame with only border-derived contain gaps, opaque top/bottom canvas samples, and no horizontal overflow. Bundles remain disabled; connectors retain their Host classification.
+UI: English and Chinese; light and dark; 1280px and 390px. All 21 visible packages, including the 7 separately installed connectors, decode previews at 640×360 inside a 16:9 hero frame with only border-derived contain gaps, opaque top/bottom canvas samples, and no horizontal overflow. Bundles remain disabled; connectors retain their Host classification.
 
 - Hero frame: @deepseek-ai/dsh-dingtalk (packages/connector/dingtalk/docs/preview.svg)
 - Hero frame: @deepseek-ai/dsh-feishu (packages/connector/feishu/docs/preview.svg)
@@ -9,7 +9,6 @@ UI: English and Chinese; light and dark; 1280px and 390px. All 22 visible packag
 - Hero frame: @deepseek-ai/dsh-tencent-docs (packages/connector/tencent-docs/docs/preview.svg)
 - Hero frame: @deepseek-ai/dsh-tencent-meeting (packages/connector/tencent-meeting/docs/preview.svg)
 - Hero frame: @deepseek-ai/dsh-wecom (packages/connector/wecom/docs/preview.svg)
-- Hero frame: @deepseek-ai/dsh-experimental-auto-review (packages/experimental/auto-review/docs/preview.svg)
 - Hero frame: @deepseek-ai/dsh-experimental-badge-skill-bundle (packages/experimental/badge-skill-bundle/docs/preview.svg)
 - Hero frame: @deepseek-ai/dsh-client-ui-connectors (packages/experimental/client-ui-connectors/docs/preview.svg)
 - Hero frame: @deepseek-ai/dsh-experimental-cot-translation-bundle (packages/experimental/cot-translation-bundle/docs/preview.svg)

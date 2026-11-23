@@ -523,7 +523,7 @@ export function assertServiceable(
         for (const candidate of window.providers) {
           if (catalogProvider(candidate.provider) !== undefined) continue
           if (registeredRoute(candidate.provider)) continue
-          throw new Error(
+          throw /* plain-error: A peak destination without a route is a configuration defect. */ new Error(
             `llm-pi-ai: provider "${profile.provider}" model "${model}" peak provider "${candidate.provider}"`
             + ' is not a registered route; configure that provider route first, because this destination'
             + ' executes through it',

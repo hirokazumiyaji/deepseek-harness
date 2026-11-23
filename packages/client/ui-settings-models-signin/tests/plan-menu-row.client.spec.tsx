@@ -2,13 +2,15 @@
 /** The model menu's plan row: it states the plan only when a sign-in pays. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
-import { PlanMenuRow } from '../src/client/PlanMenuRow.tsx'
-import type { ModelsSignInLocaleKey } from '../src/client/locales.ts'
+import { PlanMenuRow, type PlanMenuRowProps } from '../src/client/PlanMenuRow.tsx'
+import type { ModelSignInFace } from '../src/client/face.ts'
+// Type-only: the locale namespace the component's `t` prop is typed by.
+import type {} from '../src/client/index.ts'
 import type { SignInFlowView } from '../src/types.ts'
 
 afterEach(cleanup)
 
-const t = (key: ModelsSignInLocaleKey): string => key
+const t: PlanMenuRowProps['t'] = key => key
 
 /** One flow whose stored record came from a sign-in. */
 const GRANTED: SignInFlowView = {
@@ -21,15 +23,13 @@ const GRANTED: SignInFlowView = {
 }
 
 /** Render the row over one flow and one selection. */
-function bench(options: { flows?: readonly SignInFlowView[]; provider?: string } = {}) {
-  const dismiss = vi.fn()
-  const props = {
-    dismiss,
-    current: { provider: options.provider ?? 'openai-codex', model: 'gpt-6.2-sol' },
-    list: vi.fn(async () => [...options.flows ?? [GRANTED]]),
-    t,
-  } as unknown as Parameters<typeof PlanMenuRow>[0]
-  render(<PlanMenuRow {...props} />)
+function bench(options: { flows?: readonly SignInFlowView[]; provider?: string | null } = {}) {
+  const dismiss: PlanMenuRowProps['dismiss'] = vi.fn()
+  const list: ModelSignInFace['list'] = vi.fn(async () => [...options.flows ?? [GRANTED]])
+  const { provider = 'openai-codex' } = options
+  const current = provider === null ? null : { provider, model: 'gpt-6.2-sol' }
+  const props: Pick<PlanMenuRowProps, 'dismiss' | 'current' | 'list' | 't'> = { dismiss, current, list, t }
+  render(<PlanMenuRow {...props as PlanMenuRowProps} />)
   return { dismiss }
 }
 
@@ -57,7 +57,7 @@ describe('PlanMenuRow', () => {
   })
 
   it('says nothing while no selection has resolved', async () => {
-    bench({ provider: undefined as unknown as string })
+    bench({ provider: null })
 
     await waitFor(() => { expect(screen.queryByRole('menuitem')).toBeNull() })
   })

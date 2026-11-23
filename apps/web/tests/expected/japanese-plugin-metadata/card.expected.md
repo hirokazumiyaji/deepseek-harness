@@ -1,19 +1,39 @@
-- heading "自動認可レビュー" [level=3]
+- heading "音声入力" [level=3]
 - text: v{{version}} 実験的
-- paragraph: 「自動認可レビュー」アクセスモードを追加します。各ツール呼び出しの前に、モデルがその呼び出しをあなたの依頼内容と照らし合わせて確認し、許可された呼び出しは即座に実行され、拒否された呼び出しはあなたの承認を待ちます。
+- paragraph: DeepSeek アカウントまたは API キーでクラウド認識を使って音声入力できます。ローカルの SenseVoice モデルをダウンロードすることもできます。
 - status
-- switch "自動認可レビューを有効化": 有効化
-- img "Auto review chosen in the access mode menu, and an approval request for a call it denied"
-- tablist "自動認可レビュー":
+- switch "音声入力を有効化": 有効化
+- img "Voice input feature preview"
+- tablist "音声入力":
   - tab "設定" [selected]
 - tabpanel "設定":
   - heading "コンポーネント" [level=4]
-  - text: 計1件
+  - text: 計5件
   - list:
     - listitem:
-      - text: 自動認可レビュー 「自動認可レビュー」アクセスモードを追加します。各ツール呼び出しの前に、モデルがその呼び出しをあなたの依頼内容と照らし合わせて確認し、許可された呼び出しは即座に実行され、拒否された呼び出しはあなたの承認を待ちます。
-      - code: auto-review
-      - code: "@deepseek-ai/dsh-experimental-auto-review"
+      - text: 音声認識 音声文字起こしサービスを管理し、認識サービスを選択します。
+      - code: speech-to-text
+      - code: "@deepseek-ai/dsh-experimental-speech-to-text"
+      - text: オフ
+    - listitem:
+      - text: SenseVoice ローカル音声認識 ローカルの SenseVoice を使用して録音を文字に起こします。
+      - code: speech-to-text-sensevoice
+      - code: "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice"
+      - text: オフ
+    - listitem:
+      - text: DeepSeek クラウド認識 DeepSeek アカウントへのログインまたは DeepSeek API キーで、DeepSeek のクラウドサービスを使って録音を文字起こしします。
+      - code: speech-to-text-deepseek
+      - code: "@deepseek-ai/dsh-speech-to-text-deepseek"
+      - text: オフ
+    - listitem:
+      - text: 音声文字起こし API ブラウザ向けの録音文字起こし API を提供します。
+      - code: api-speech-to-text
+      - code: "@deepseek-ai/dsh-experimental-api-speech-to-text"
+      - text: オフ
+    - listitem:
+      - text: 録音入力 音声を録音し、認識結果を会話の下書きに入力します。編集してから送信できます。
+      - code: ui-voice-input
+      - code: "@deepseek-ai/dsh-experimental-client-ui-voice-input"
       - text: オフ
 - complementary:
   - heading "バージョン情報" [level=4]
@@ -23,4 +43,4 @@
   - definition: 組み込み
   - term: パッケージ名
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-auto-review"
+    - code: "@deepseek-ai/dsh-experimental-voice-input-bundle"

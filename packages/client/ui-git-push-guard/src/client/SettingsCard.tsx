@@ -60,10 +60,12 @@ export function GuardSettingsCard({ view, loadState, saveState, t }: GuardSettin
     ).finally(() => { setSaving(false) })
   }
 
+  const settledStatus = enabled ? t('settingsOn') : t('settingsOff')
+
   return (
     <div className={css.form}>
       <p className={css.status}>
-        {!ready ? t('statusLoading') : enabled ? t('settingsOn') : t('settingsOff')}
+        {ready ? settledStatus : t('statusLoading')}
       </p>
       <div className={css.segments} role="group" aria-label={t('settingsDefaultLabel')}>
         <button

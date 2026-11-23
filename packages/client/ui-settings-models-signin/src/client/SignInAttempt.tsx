@@ -101,15 +101,17 @@ export function SignInAttempt(props: SignInAttemptProps): ReactNode {
   async function submit(value: string): Promise<void> {
     if (prompt === null || value.trim() === '') return
     setBusy(true)
+    let next: SignInAttemptView | undefined
     try {
-      setView(await answer(attemptId, prompt.id, value.trim()))
-      setTyped('')
-    } catch {
-      // A superseded question is the one failure the flow explains itself; the
-      // next poll carries the flow's own state either way.
-    } finally {
-      setBusy(false)
+      next = await answer(attemptId, prompt.id, value.trim())
+    } catch (_answerRefused: unknown) {
+      // The Host refuses an answer to a superseded question; the next poll
+      // carries the flow's own state either way.
     }
+    setBusy(false)
+    if (next === undefined) return
+    setView(next)
+    setTyped('')
   }
 
   /** Withdraw the attempt and close the panel. */
@@ -128,57 +130,52 @@ export function SignInAttempt(props: SignInAttemptProps): ReactNode {
       <p className={css.attemptStatus} role="status">{phaseText(view, t)}</p>
       {message === undefined ? null : <p className={css.attemptNotice}>{message}</p>}
       {code === undefined ? null : <p className={css.attemptCode}>{t('code')}: <code>{code}</code></p>}
-      {running
-        ? (
-          <>
-            <p className={css.attemptHint}>{t('browserHint')}</p>
-            {lastUrl === undefined
-              ? null
-              : <a className={css.link} href={lastUrl} target="_blank" rel="noreferrer">{t('openPage')}</a>}
-            {prompt?.kind === 'select'
-              ? (
-                <div className={css.choices} role="group" aria-label={prompt.message}>
-                  <p className={css.attemptPrompt}>{prompt.message}</p>
-                  {prompt.options?.map(option => (
-                    <ChoiceButton key={option.id} id={option.id} busy={busy} onSubmit={submitChoice} label={option.label} />
-                  ))}
-                </div>
-              )
-              : (
-                <>
-                  {prompt === null ? null : <p className={css.attemptPrompt}>{prompt.message}</p>}
-                  <label className={css.pasteField}>
-                    <span className={css.pasteLabel}>{t('pasteLabel')}</span>
-                    <input
-                      className={css.pasteInput}
-                      value={typed}
-                      onChange={(event) => { setTyped(event.target.value) }}
-                      onKeyDown={(event) => { if (event.key === 'Enter') void submit(typed) }}
-                      placeholder={prompt?.placeholder ?? ''}
-                      disabled={busy || prompt === null}
-                      aria-label={t('pasteLabel')}
-                    />
-                  </label>
-                  <p className={css.attemptHint}>{t('pasteHint')}</p>
-                </>
-              )}
-            <div className={css.actions}>
-              {prompt?.kind === 'select'
-                ? null
-                : (
-                  <Button onClick={submitTyped} disabled={busy || prompt === null || typed.trim() === ''}>
-                    {t('continue')}
-                  </Button>
-                )}
-              <Button onClick={cancelAttempt} disabled={busy}>{t('cancel')}</Button>
+      {running && (
+        <>
+          <p className={css.attemptHint}>{t('browserHint')}</p>
+          {lastUrl !== undefined
+            && <a className={css.link} href={lastUrl} target="_blank" rel="noreferrer">{t('openPage')}</a>}
+          {prompt?.kind === 'select' && (
+            <div className={css.choices} role="group" aria-label={prompt.message}>
+              <p className={css.attemptPrompt}>{prompt.message}</p>
+              {prompt.options?.map(option => (
+                <ChoiceButton key={option.id} id={option.id} busy={busy} onSubmit={submitChoice} label={option.label} />
+              ))}
             </div>
-          </>
-        )
-        : (
+          )}
+          {prompt?.kind !== 'select' && (
+            <>
+              {prompt !== null && <p className={css.attemptPrompt}>{prompt.message}</p>}
+              <label className={css.pasteField}>
+                <span className={css.pasteLabel}>{t('pasteLabel')}</span>
+                <input
+                  className={css.pasteInput}
+                  value={typed}
+                  onChange={(event) => { setTyped(event.target.value) }}
+                  onKeyDown={(event) => { if (event.key === 'Enter') void submit(typed) }}
+                  placeholder={prompt?.placeholder ?? ''}
+                  disabled={busy || prompt === null}
+                  aria-label={t('pasteLabel')}
+                />
+              </label>
+              <p className={css.attemptHint}>{t('pasteHint')}</p>
+            </>
+          )}
           <div className={css.actions}>
-            <Button onClick={onClose}>{t('dismiss')}</Button>
+            {prompt?.kind !== 'select' && (
+              <Button onClick={submitTyped} disabled={busy || prompt === null || typed.trim() === ''}>
+                {t('continue')}
+              </Button>
+            )}
+            <Button onClick={cancelAttempt} disabled={busy}>{t('cancel')}</Button>
           </div>
-        )}
+        </>
+      )}
+      {!running && (
+        <div className={css.actions}>
+          <Button onClick={onClose}>{t('dismiss')}</Button>
+        </div>
+      )}
     </div>
   )
 }

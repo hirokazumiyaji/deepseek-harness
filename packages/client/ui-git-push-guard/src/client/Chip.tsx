@@ -74,8 +74,10 @@ export function GuardChip({ sessionId, loadState, saveState, t }: GuardChipProps
       () => { setFailed(true) },
     ).finally(() => { setSaving(false) })
   }
-  const label = !ready ? t('statusLoading') : enabled ? t('chipOn') : t('chipOff')
-  const title = failed ? t('chipFailed') : enabled ? t('chipOnTitle') : t('chipOffTitle')
+  const settledLabel = enabled ? t('chipOn') : t('chipOff')
+  const settledTitle = enabled ? t('chipOnTitle') : t('chipOffTitle')
+  const label = ready ? settledLabel : t('statusLoading')
+  const title = failed ? t('chipFailed') : settledTitle
 
   return (
     <button

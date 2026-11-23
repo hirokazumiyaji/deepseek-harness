@@ -14,7 +14,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Context } from '@deepseek-ai/cordis'
 import type { AuthorizationPrompt } from '@deepseek-ai/dsh-authorization'
-import { AuthorizationDeclinedError } from '@deepseek-ai/dsh-authorization'
+import { AuthorizationDeclinedError, AuthorizationError } from '@deepseek-ai/dsh-authorization'
 import type { CredentialKey } from '@deepseek-ai/dsh-credentials'
 import { credentialKeyId, parseCredentialKey } from '@deepseek-ai/dsh-credentials'
 import { Remote, TypertRemoteService } from '@deepseek-ai/dsh-typert-protocol'
@@ -169,7 +169,7 @@ export class ModelSignIn extends TypertRemoteService {
     const attempt = this.require(id)
     const pending = attempt.prompt
     if (pending === null || pending.view.id !== promptId) {
-      throw new Error('this sign-in no longer asks that question')
+      throw new AuthorizationError('this sign-in no longer asks that question', 'STALE_PROMPT')
     }
     attempt.prompt = null
     pending.resolve(value)
@@ -202,7 +202,7 @@ export class ModelSignIn extends TypertRemoteService {
     const parsed = parseCredentialKey(key)
     for (const attempt of this.attempts.values()) {
       if (attempt.key === parsed && (attempt.phase === 'starting' || attempt.phase === 'waiting')) {
-        throw new Error('a sign-in for this provider is still running')
+        throw new AuthorizationError('a sign-in for this provider is still running', 'SIGN_IN_RUNNING')
       }
     }
     await this.ctx.credentials.deleteRecord(parsed)
@@ -242,7 +242,7 @@ export class ModelSignIn extends TypertRemoteService {
       prompt.signal?.addEventListener('abort', () => {
         if (attempt.prompt?.view.id !== id) return
         attempt.prompt = null
-        reject(new Error('the sign-in question was withdrawn'))
+        reject(new AuthorizationError('the sign-in question was withdrawn', 'PROMPT_WITHDRAWN'))
       }, { once: true })
     })
   }
@@ -257,7 +257,7 @@ export class ModelSignIn extends TypertRemoteService {
   /** The attempt a surface names, or a loud failure for a forgotten one. */
   private require(id: string): Attempt {
     const attempt = this.attempts.get(id)
-    if (attempt === undefined) throw new Error('this sign-in attempt is not known to the Host')
+    if (attempt === undefined) throw new AuthorizationError('this sign-in attempt is not known to the Host', 'ATTEMPT_NOT_FOUND')
     return attempt
   }
 

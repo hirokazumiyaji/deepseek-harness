@@ -2552,7 +2552,7 @@
     "26df06e9a4b9fcd17cf619d3297da57636776bfb78ec6f2c10e05dd597ebfca9": 1,
     "df315c9e08fa0ee580abb8011c2b99e0ed636aae4500107c836bdc26b0939daf": 1
   },
-  "packages/experimental/auto-review/src/index.ts": {
+  "packages/guard/auto-review/src/index.ts": {
     "0f2a1d1d44de7303622017a248a139b9319d9aa3a275e207d65608e6a9e12668": 1,
     "103d66584edc4a7efad782d3c7318b3e5681a003ce0214fd166ace83e20c19bc": 1,
     "11e4642e31ee86ed2b471d42f1637f0ba2f3d87c77369077d74eb609e4d0b313": 1,

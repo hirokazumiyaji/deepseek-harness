@@ -188,14 +188,18 @@ function storedCreate(spec: ScheduleSessionCreateSpec | undefined): ScheduleStor
   let destination: ScheduleDestination = { kind: 'default' }
   if (spec?.workspaceId !== undefined) destination = { kind: 'workspace', workspaceId: spec.workspaceId }
   else if (spec?.cwd !== undefined) destination = { kind: 'directory', cwd: spec.cwd }
-  return {
+  const stored: ScheduleStoredCreate = {
     destination,
     ...(spec?.agentPreset === undefined ? {} : { agentPreset: spec.agentPreset }),
-    ...(model === undefined ? {} : { model: {
+  }
+  if (model === undefined) return stored
+  return {
+    ...stored,
+    model: {
       provider: model.provider,
       model: model.model,
       ...(model.reasoningEffort === undefined ? {} : { reasoningEffort: model.reasoningEffort }),
-    } }),
+    },
   }
 }
 

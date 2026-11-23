@@ -2,13 +2,15 @@
 /** The row mark: an account sign-in's presence, where the credential dot sits. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, render, screen, waitFor } from '@testing-library/react'
-import { PlanMark } from '../src/client/PlanMark.tsx'
-import type { ModelsSignInLocaleKey } from '../src/client/locales.ts'
+import { PlanMark, type PlanMarkProps } from '../src/client/PlanMark.tsx'
+import type { ModelSignInFace } from '../src/client/face.ts'
+// Type-only: the locale namespace the component's `t` prop is typed by.
+import type {} from '../src/client/index.ts'
 import type { SignInFlowView } from '../src/types.ts'
 
 afterEach(cleanup)
 
-const t = (key: ModelsSignInLocaleKey): string => key
+const t: PlanMarkProps['t'] = key => key
 
 /** One flow whose stored record came from a sign-in. */
 const GRANTED: SignInFlowView = {
@@ -22,12 +24,12 @@ const GRANTED: SignInFlowView = {
 
 /** Render the mark for one row. */
 function bench(flow: SignInFlowView | undefined = GRANTED) {
-  const props = {
-    provider: { provider: 'openai-codex' },
-    list: vi.fn(async () => flow === undefined ? [] : [flow]),
-    t,
-  } as unknown as Parameters<typeof PlanMark>[0]
-  render(<PlanMark {...props} />)
+  const list: ModelSignInFace['list'] = vi.fn(async () => flow === undefined ? [] : [flow])
+  const provider: PlanMarkProps['provider'] = {
+    provider: 'openai-codex', displayName: 'OpenAI (ChatGPT plan)', settingsNs: 'llm-pi-ai', settingsPath: [], active: true,
+  }
+  const props: Pick<PlanMarkProps, 'provider' | 'list' | 't'> = { provider, list, t }
+  render(<PlanMark {...props as PlanMarkProps} />)
 }
 
 describe('PlanMark', () => {

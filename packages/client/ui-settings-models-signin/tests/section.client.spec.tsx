@@ -2,14 +2,15 @@
 /** The provider-card section: it reads the flows once, starts one, and shows the flow's question. */
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { SignInSection } from '../src/client/SignInSection.tsx'
+import { SignInSection, type SignInSectionProps } from '../src/client/SignInSection.tsx'
 import type { ModelSignInFace } from '../src/client/face.ts'
-import type { ModelsSignInLocaleKey } from '../src/client/locales.ts'
+// Type-only: the locale namespace the component's `t` prop is typed by.
+import type {} from '../src/client/index.ts'
 import type { SignInAttemptView, SignInFlowView } from '../src/types.ts'
 
 afterEach(cleanup)
 
-const t = (key: ModelsSignInLocaleKey): string => key
+const t: SignInSectionProps['t'] = key => key
 
 const FLOW: SignInFlowView = {
   key: 'llm-pi-ai/openai-codex',
@@ -41,14 +42,18 @@ function bench(flows: readonly SignInFlowView[] = [FLOW], configured = false, ed
   const face: ModelSignInFace = { list, begin, poll, answer, cancel, signOut }
   // The card's directory row, the localized copy, and the face are the three
   // prop families the Models page binds; the spec supplies each directly.
-  const props = {
-    provider: { provider: 'openai-codex', configured, keyConfigured: false },
+  const provider: SignInSectionProps['provider'] = {
+    provider: 'openai-codex', displayName: 'OpenAI (ChatGPT plan)', settingsNs: 'llm-pi-ai', settingsPath: [], active: true,
+  }
+  const props: Pick<SignInSectionProps, 'provider' | 'configured' | 'keyConfigured' | 'editing' | 't' | keyof ModelSignInFace> = {
+    provider,
     configured,
+    keyConfigured: false,
     editing,
     t,
     ...face,
-  } as unknown as Parameters<typeof SignInSection>[0]
-  render(<SignInSection {...props} />)
+  }
+  render(<SignInSection {...props as SignInSectionProps} />)
   return face
 }
 

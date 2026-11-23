@@ -15,6 +15,7 @@ import { PROCESS_SHUTDOWN_TIMEOUT_MS } from '../../../../src/process-shutdown.ts
 import type { RuntimeRoster } from './runtime-roster.ts'
 
 const repoRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
+const computerUseOff = fileURLToPath(new URL('./fixtures/computer-use-off.patch.yml', import.meta.url))
 
 /** Live process whose IPC observer reports independently collected runtime state. */
 interface DefaultWeb {
@@ -61,7 +62,7 @@ export async function withDefaultWeb(
       srcBin: join(repoRoot, 'apps/cli/src/bin.ts'),
       mode: 'lib',
       configArgs: [
-        '--profile', 'web', ...options.patches?.flatMap(path => ['--patch', path]) ?? [],
+        '--profile', 'web', '--patch', computerUseOff, ...options.patches?.flatMap(path => ['--patch', path]) ?? [],
         '--patch', patch, '--host', '127.0.0.1', '--port', '0', '--no-open',
       ],
       env: {

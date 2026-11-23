@@ -232,7 +232,7 @@ function abortable<T>(operation: Promise<T>, signal?: AbortSignal): Promise<T> {
       },
       (error: unknown) => {
         signal.removeEventListener('abort', onAbort)
-        reject(new Error(String(error).replace(/^Error: /u, ''), { cause: error }))
+        reject(/* plain-error: resolveCredential converts every rejection to WebError. */ new Error(String(error).replace(/^Error: /u, ''), { cause: error }))
       },
     )
   })

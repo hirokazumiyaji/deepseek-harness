@@ -7,8 +7,8 @@ import { expect, it, onTestFailed, onTestFinished } from 'vitest'
 import { acknowledgeReloadConnectionLoss, captureStableAria, compareOrRefreshGolden, launchWebScaffold, watchConsole, webSnapshotMode, type WebScaffold } from './scaffold.ts'
 import { saveFailureShot } from './support.ts'
 
-const { version: autoReviewVersion } = JSON.parse(await readFile(
-  new URL('../../../packages/experimental/auto-review/package.json', import.meta.url), 'utf8',
+const { version: voiceInputVersion } = JSON.parse(await readFile(
+  new URL('../../../packages/experimental/voice-input-bundle/package.json', import.meta.url), 'utf8',
 )) as { version: string }
 
 const languages = [
@@ -35,16 +35,16 @@ it.each(languages)('selects %s from the browser, localizes metadata and persists
   await expect.poll(() => page.evaluate(() => document.documentElement.lang)).toBe(id)
   await page.getByRole('button', { name: plugins, exact: true }).click()
   const panel = page.locator('[data-plugin-panel]')
-  const metadata = JSON.parse(await readFile(new URL(`../../../packages/experimental/auto-review/locale/${id}.json`, import.meta.url), 'utf8')) as { meta: { title: string; description: string } }
+  const metadata = JSON.parse(await readFile(new URL(`../../../packages/experimental/voice-input-bundle/locale/${id}.json`, import.meta.url), 'utf8')) as { meta: { title: string; description: string } }
   await panel.getByRole('button', { name: metadata.meta.title, exact: true }).click()
-  const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]')
+  const detail = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-voice-input-bundle"]')
   await detail.getByText(metadata.meta.description, { exact: true }).first().waitFor()
   await compareOrRefreshGolden(fileURLToPath(new URL(`./expected/additional-locales/${id}.expected.md`, import.meta.url)),
     await captureStableAria(
       page,
-      '[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]',
+      '[data-plugin-detail="@deepseek-ai/dsh-experimental-voice-input-bundle"]',
       scaffold.workspaceCwd,
-      { replacements: [[autoReviewVersion, '{{version}}']] },
+      { replacements: [[voiceInputVersion, '{{version}}']] },
     ),
     webSnapshotMode())
   await page.getByRole('button', { name: accountMenu, exact: true }).click()

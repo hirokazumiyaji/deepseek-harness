@@ -67,7 +67,7 @@
     "32689516fb2dbb4fd88effd84b3683a135049da45fd913a1e9eec3f0c93f40f7": 2,
     "6091eac7ab52f8a82ca63dc6f1b7c81f782b8dd63ecd7a194a687cc231875c1e": 1
   },
-  "packages/experimental/auto-review/src/index.ts": {
+  "packages/guard/auto-review/src/index.ts": {
     "03abe329fed926cc46f44abfff72d2f97e52b6fcb4017df2251b711201b654f5": 1
   },
   "packages/llm/token-meter/src/index.ts": {

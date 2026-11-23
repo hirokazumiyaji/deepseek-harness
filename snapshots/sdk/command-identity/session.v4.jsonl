@@ -26,7 +26,7 @@
 {"type":"command/run","data":{"commandId":"{{command:2}}","name":"access","args":" read-only","source":{"kind":"user"}}}
 {"type":"command/done","data":{"commandId":"{{command:2}}","kind":"success","text":"preset read-only"}}
 {"type":"command/run","data":{"commandId":"{{command:3}}","name":"access","args":" missing-preset","source":{"kind":"user"}}}
-{"type":"command/done","data":{"commandId":"{{command:3}}","kind":"error","text":"unknown preset \"missing-preset\" (available: read-only, workspace-write, danger-full-access)"}}
+{"type":"command/done","data":{"commandId":"{{command:3}}","kind":"error","text":"unknown preset \"missing-preset\" (available: read-only, workspace-write, danger-full-access, auto)"}}
 {"type":"agent/inbox/spliced","data":{"target":"next-turn","start":0,"inserted":[{"content":[{"type":"text","text":"Continue the earlier task under the current permissions. Reply SDK_PERMISSION_OK without using tools."}],"source":{"kind":"user","clientTimeZone":"UTC"},"role":"user","id":"{{message:8}}"}]}}
 {"type":"turn/start","data":{"turn":2}}
 {"type":"agent/inbox/spliced","data":{"target":"next-step","start":0,"removedCount":1,"inserted":[]}}

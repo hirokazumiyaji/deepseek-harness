@@ -570,12 +570,10 @@ export class PiAiAdapter extends LlmAdapter {
     // A configured level this model cannot take describes as no default, so
     // the request path still refuses it instead of running at `off`. The
     // route's configured level wins over the model's own, matching dispatch.
-    const modelDefault = profile.defaultReasoningEffort.get(descriptor.id)
-    const defaultLevel = profile.reasoning !== undefined
-      ? describableReasoningLevel(descriptor, profile.reasoning)
-      : modelDefault !== undefined
-        ? describableReasoningLevel(descriptor, modelDefault)
-        : impliedReasoningLevel(descriptor)
+    const configuredLevel = profile.reasoning ?? profile.defaultReasoningEffort.get(descriptor.id)
+    const defaultLevel = configuredLevel === undefined
+      ? impliedReasoningLevel(descriptor)
+      : describableReasoningLevel(descriptor, configuredLevel)
     return {
       provider,
       id: model,

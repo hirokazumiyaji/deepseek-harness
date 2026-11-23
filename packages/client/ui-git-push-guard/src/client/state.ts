@@ -52,6 +52,14 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
+ * @param message - which part of the exchange failed.
+ * @returns the rejection of one failed exchange with the Host route.
+ */
+function routeFailure(message: string): Error {
+  return /* plain-error: The chip and the settings card show one failed state for every rejection. */ new Error(message)
+}
+
+/**
  * Validate one route answer. The Host is a separate process boundary, so a
  * malformed answer is a failed request rather than a value to render.
  * @param payload - parsed JSON payload.
@@ -59,12 +67,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
  * @returns the validated guard state.
  */
 function guardStateOf(payload: unknown, addressed: boolean): GuardState {
-  if (!isRecord(payload)) throw new Error('push-guard state response is not a JSON object')
+  if (!isRecord(payload)) throw routeFailure('push-guard state response is not a JSON object')
   const fallback = payload.default
-  if (typeof fallback !== 'boolean') throw new Error('push-guard state response has no boolean "default"')
+  if (typeof fallback !== 'boolean') throw routeFailure('push-guard state response has no boolean "default"')
   if (!addressed) return { default: fallback }
   const session = payload.session
-  if (typeof session !== 'boolean') throw new Error('push-guard state response has no boolean "session"')
+  if (typeof session !== 'boolean') throw routeFailure('push-guard state response has no boolean "session"')
   return { default: fallback, session }
 }
 
@@ -77,7 +85,7 @@ function guardStateOf(payload: unknown, addressed: boolean): GuardState {
  */
 async function requestState(url: string, init: RequestInit, addressed: boolean): Promise<GuardState> {
   const response = await fetch(url, init)
-  if (!response.ok) throw new Error(`push-guard state request failed: ${response.status}`)
+  if (!response.ok) throw routeFailure(`push-guard state request failed: ${response.status}`)
   const payload: unknown = await response.json()
   return guardStateOf(payload, addressed)
 }

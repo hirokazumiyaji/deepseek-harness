@@ -1633,7 +1633,7 @@ describe('PluginManagerPage', () => {
 
   it.each([
     ['@deepseek-ai/dsh-experimental-voice-input-bundle', true],
-    ['@deepseek-ai/dsh-experimental-auto-review', true],
+    ['@deepseek-ai/dsh-auto-review', false],
     ['@deepseek-ai/dsh-experimental-fixture-input', false],
     ['@acme/dsh-local-tools', false],
   ] as const)('localizes Host metadata for %s across sidebar rows, details, switches, and uninstall confirmation', (name, experimental) => {

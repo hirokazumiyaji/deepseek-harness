@@ -557,11 +557,8 @@ export function SessionNodeItem({
   const reorderDraggable = draggable && drag !== undefined && reorderable
   // The flat list has no group header, so the row itself names the Workspace;
   // an empty label means neither a Workspace nor a named directory accounts for it.
-  const workspaceLabel = !flat
-    ? undefined
-    : row.workspace === undefined || row.workspace === ''
-      ? t('group.ungrouped')
-      : row.workspace
+  const flatLabel = row.workspace === undefined || row.workspace === '' ? t('group.ungrouped') : row.workspace
+  const workspaceLabel = flat ? flatLabel : undefined
   // The row's gesture and its button share one opener id, so the conversation
   // title's menu for the same Session leaves this row unchanged.
   const menuOpener = useId()

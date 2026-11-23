@@ -17,6 +17,7 @@ import { materializeTlsFixture } from '../../../../../../packages/host/webserver
 
 const repoRoot = fileURLToPath(new URL('../../../../../../', import.meta.url))
 const dshBin = join(repoRoot, 'apps/cli/lib/bin.js')
+const computerUseOff = fileURLToPath(new URL('./fixtures/computer-use-off.patch.yml', import.meta.url))
 const builtArtifactsExist = existsSync(dshBin)
 
 /** Browser-facing mount the reference proxy serves and strips. */
@@ -45,6 +46,7 @@ function spawnWeb(root: string, patch: string, interrupt: string, flags: string[
   return execa(process.execPath, [
     dshBin,
     '--profile', 'web',
+    '--patch', computerUseOff,
     '--patch', patch,
     '--no-open',
     '--port', '0',

@@ -1,19 +1,39 @@
-- heading "Автопроверка разрешений" [level=3]
+- heading "Голосовой ввод" [level=3]
 - text: v{{version}} Экспериментальный
-- paragraph: "Добавляет режим доступа «Автопроверка»: перед каждым вызовом инструмента модель сверяет вызов с вашим запросом; разрешённые вызовы выполняются сразу, а отклонённые ждут вашего одобрения."
+- paragraph: Диктуйте с облачным распознаванием DeepSeek через аккаунт или ключ API DeepSeek или скачайте локальную модель SenseVoice.
 - status
-- switch "Включить плагин Автопроверка разрешений": Включить
-- img "Auto review chosen in the access mode menu, and an approval request for a call it denied"
-- tablist "Автопроверка разрешений":
+- switch "Включить плагин Голосовой ввод": Включить
+- img "Voice input feature preview"
+- tablist "Голосовой ввод":
   - tab "Настройки" [selected]
 - tabpanel "Настройки":
   - heading "Компоненты" [level=4]
-  - text: "Всего: 1"
+  - text: "Всего: 5"
   - list:
     - listitem:
-      - text: "Автопроверка разрешений Добавляет режим доступа «Автопроверка»: перед каждым вызовом инструмента модель сверяет вызов с вашим запросом; разрешённые вызовы выполняются сразу, а отклонённые ждут вашего одобрения."
-      - code: auto-review
-      - code: "@deepseek-ai/dsh-experimental-auto-review"
+      - text: Распознавание речи Управляет расшифровкой речи и выбирает службу распознавания.
+      - code: speech-to-text
+      - code: "@deepseek-ai/dsh-experimental-speech-to-text"
+      - text: Выкл.
+    - listitem:
+      - text: Локальное распознавание SenseVoice Локально расшифровывает записи в текст с помощью SenseVoice.
+      - code: speech-to-text-sensevoice
+      - code: "@deepseek-ai/dsh-experimental-speech-to-text-sensevoice"
+      - text: Выкл.
+    - listitem:
+      - text: Облачное распознавание DeepSeek Расшифровывает записи облачным сервисом DeepSeek после входа в аккаунт DeepSeek или с ключом API DeepSeek.
+      - code: speech-to-text-deepseek
+      - code: "@deepseek-ai/dsh-speech-to-text-deepseek"
+      - text: Выкл.
+    - listitem:
+      - text: API расшифровки речи Предоставляет расшифровку речи браузерным клиентам.
+      - code: api-speech-to-text
+      - code: "@deepseek-ai/dsh-experimental-api-speech-to-text"
+      - text: Выкл.
+    - listitem:
+      - text: Запись голоса Записывает речь и вставляет редактируемый текст в черновик диалога.
+      - code: ui-voice-input
+      - code: "@deepseek-ai/dsh-experimental-client-ui-voice-input"
       - text: Выкл.
 - complementary:
   - heading "Информация о версии" [level=4]
@@ -23,4 +43,4 @@
   - definition: Встроенный
   - term: Имя пакета
   - definition:
-    - code: "@deepseek-ai/dsh-experimental-auto-review"
+    - code: "@deepseek-ai/dsh-experimental-voice-input-bundle"

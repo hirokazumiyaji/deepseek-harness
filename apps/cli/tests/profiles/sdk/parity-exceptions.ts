@@ -9,6 +9,9 @@ const webSurface = 'Desktop tells the model about the Web GUI that serves it; th
 const harnessSource = 'Desktop composes harness-dev-context to name the Harness checkout that serves its GUI; SDK embedders do not run the GUI.'
 const primaryRuntime = 'Desktop always ships the primary runtime and selects it for the desktop profile; the SDK uses it only when the caller provides DSH_PRIMARY_RUNTIME or downloads it, and otherwise points the Office skills at the user Python.'
 const presetRegistry = 'Desktop mounts each Session agent from an agent preset selected through the registry; the SDK composes its agent rows directly, so its base row stays disabled.'
+const autoDefault = 'New interactive Web sessions start in Auto; the SDK takes its default from DSH_PERMISSION_MODE because no person watches its Session.'
+const pushGuard = 'The push guard asks its question in the browser UI; the SDK has no person to answer, so a push there would always be blocked.'
+const instanceStorage = 'Two Web servers can share one home, so --instance moves the Session and key-value stores; the SDK runs one process per home and keeps the flat layout.'
 const sdkTransport = 'The SDK serves JSON-RPC over stdio instead of a Web server; the rows contribute no model context.'
 
 /** Every accepted difference; an entry that no longer matches an observed difference fails the comparison. */
@@ -23,6 +26,11 @@ export const parityExceptions: readonly ParityException[] = [
   { kind: 'section', key: 'runtime-context/app:web-surface', side: 'desktop', reason: webSurface },
   { kind: 'section', key: 'harness:source', side: 'desktop', reason: harnessSource },
   { kind: 'section', key: 'runtime-context/harness:source', side: 'desktop', reason: harnessSource },
+  { kind: 'section', key: 'git-push-guard:policy', side: 'desktop', reason: pushGuard },
+  { kind: 'section', key: 'runtime-context/approval:policy', reason: autoDefault },
+  { kind: 'config', key: 'permission:/config/defaultPreset', reason: autoDefault },
+  { kind: 'config', key: 'session-persistence-jsonl:/config/root', reason: instanceStorage },
+  { kind: 'config', key: 'storage-json:/config/root', reason: instanceStorage },
   { kind: 'config', key: 'tool-plugin-manager:/disabled',
     reason: 'Desktop gates the tool on a profile-backed Host; the SDK always boots a profile, so both expose plugin_manager.' },
   { kind: 'config', key: 'tool-plugin-market', side: 'desktop',
@@ -47,6 +55,8 @@ const graphicalContext: readonly ParityException[] = [
   { kind: 'section', key: 'runtime-context/app:web-surface', side: 'desktop', reason: webSurface },
   { kind: 'section', key: 'harness:source', side: 'desktop', reason: harnessSource },
   { kind: 'section', key: 'runtime-context/harness:source', side: 'desktop', reason: harnessSource },
+  { kind: 'section', key: 'git-push-guard:policy', side: 'desktop', reason: pushGuard },
+  { kind: 'section', key: 'runtime-context/approval:policy', reason: autoDefault },
 ]
 
 /**
@@ -93,6 +103,12 @@ export const presetConfigParityExceptions: readonly ParityException[] = [
   ...desktopOnlyRows(desktopOnly, ['desktop-product-telemetry', 'product-analytics']),
   { kind: 'config', key: 'web-runtime', side: 'desktop', reason: webSurface },
   { kind: 'config', key: 'harness-dev-context', side: 'desktop', reason: harnessSource },
+  { kind: 'config', key: 'git-push-guard', side: 'desktop', reason: pushGuard },
+  { kind: 'config', key: 'workspace-git', side: 'desktop',
+    reason: 'The row reads the checkout the browser client shows beside a Session; the SDK protocol exposes no such view.' },
+  { kind: 'config', key: 'permission:/config/defaultPreset', reason: autoDefault },
+  { kind: 'config', key: 'session-persistence-jsonl:/config/root', reason: instanceStorage },
+  { kind: 'config', key: 'storage-json:/config/root', reason: instanceStorage },
   { kind: 'config', key: 'session-reference', side: 'desktop',
     reason: 'A Session reference enters a prompt through the Web composer; the SDK protocol carries text and image blocks only.' },
   { kind: 'config', key: 'mcp-account', side: 'desktop',

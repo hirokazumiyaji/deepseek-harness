@@ -351,8 +351,8 @@ export function TaskEditorFields({ draft, onChange, projects, disabled, held, or
     { hostDefault: t('host.modelDefault'), saved: t('host.modelSaved') })
   const loadingModels = modelCatalog.status === 'loading'
   const modelDisabled = disabled || loadingModels || (modelCatalog.status === 'error' && modelCatalog.catalog === undefined)
-  const currentModelLabel = loadingModels ? t('host.modelsLoading')
-    : currentRoute?.model.name ?? (draft.model === null ? t('host.modelDefault') : draft.model.model)
+  const storedModelLabel = draft.model === null ? t('host.modelDefault') : draft.model.model
+  const currentModelLabel = loadingModels ? t('host.modelsLoading') : currentRoute?.model.name ?? storedModelLabel
   // The model value leads with its provider; a catalog-omitted saved route keeps its stored id.
   const currentModelProvider = draft.model === null || loadingModels ? undefined
     : currentRoute?.provider.name ?? draft.model.provider

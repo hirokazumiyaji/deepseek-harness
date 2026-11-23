@@ -157,14 +157,15 @@ export function ModelRow(props: ModelRowProps): ReactNode {
   const [stagedProvider, setStagedProvider] = useState('')
   const destination: RoutingDraft | undefined = routing === undefined
     ? undefined
-    : { ...routing, provider: routing.provider === '' ? stagedProvider : routing.provider }
+    : { ...routing, provider: routing.provider || stagedProvider }
   // A stored destination the catalog no longer lists stays selectable, so the
   // row shows what the profile actually says instead of blanking the select.
-  const routingOptions = props.routingProviders === undefined || destination === undefined
-    ? []
-    : destination.provider !== '' && !props.routingProviders.some(option => option.id === destination.provider)
-      ? [{ id: destination.provider, name: destination.provider, models: [] }, ...props.routingProviders]
-      : props.routingProviders
+  const listedOptions = destination === undefined ? [] : props.routingProviders ?? []
+  const unlistedDestination = destination !== undefined && props.routingProviders !== undefined
+    && destination.provider !== '' && !listedOptions.some(option => option.id === destination.provider)
+  const routingOptions = unlistedDestination
+    ? [{ id: destination.provider, name: destination.provider, models: [] }, ...listedOptions]
+    : listedOptions
   const editRouting = (next: Partial<RoutingDraft>): void => {
     /* v8 ignore next -- the control is only rendered when the draft exists */
     if (destination === undefined) return
@@ -296,7 +297,7 @@ export function ModelRow(props: ModelRowProps): ReactNode {
           <IconTrashOutlineRegular size={14} />
         </button>
         {props.expanded
-          ? (
+          && (
             <div className={styles['modelAdvanced']}>
               {(['contextWindow', 'maxTokens'] as const).map(field => (
                 <label className={styles['modelField']} key={field}>
@@ -329,9 +330,8 @@ export function ModelRow(props: ModelRowProps): ReactNode {
                   />
                 )
                 : null}
-              {destination === undefined || routingOptions.length === 0
-                ? null
-                : (
+              {destination !== undefined && routingOptions.length > 0
+                && (
                   <div className={styles['routingFields']}>
                     <span className={styles['modelFieldLabel']}>{t('peakRouting')}</span>
                     <label className={styles['modelField']}>
@@ -383,8 +383,7 @@ export function ModelRow(props: ModelRowProps): ReactNode {
                   </div>
                 )}
             </div>
-          )
-          : null}
+          )}
       </div>
     </div>
   )

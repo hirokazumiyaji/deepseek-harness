@@ -44,7 +44,7 @@ export const inject = ['slots', 'locale', 'remote', 'remote.modelSignIn']
 /** Unwrap one Remote answer, so the section handles values and failures uniformly. */
 async function settle<T>(answer: Promise<RemoteResult<T>>): Promise<T> {
   const settled = await answer
-  if (!settled.ok) throw new Error(settled.error.message)
+  if (!settled.ok) throw /* plain-error: The section shows one localized failure per call. */ new Error(settled.error.message)
   return settled.value
 }
 

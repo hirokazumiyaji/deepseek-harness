@@ -43,8 +43,9 @@ function welcomedBefore(key: string): boolean {
 function recordWelcomed(key: string): void {
   try {
     window.localStorage.setItem(`${WELCOMED_KEY}:${key}`, '1')
-  } catch {
-    // Same as reading: the message is worth more than the memory of it.
+  } catch (_storageRefused: unknown) {
+    // Without site storage the confirmation shows again on the next sign-in,
+    // which is harmless.
   }
 }
 
@@ -170,21 +171,19 @@ export function SignInSection(props: SignInSectionProps): ReactNode {
         <span>{t('planTerms')}</span>
         <a className={css.link} href={t('termsUrl')} target="_blank" rel="noreferrer">{t('learnMore')}</a>
       </p>
-      {failed === null ? null : <p className={css.error} role="alert">{t(failed === 'read' ? 'loadFailed' : 'startFailed')}</p>}
-      {attemptId === null
-        ? null
-        : (
-          <SignInAttempt
-            attemptId={attemptId}
-            key={flow.key}
-            poll={props.poll}
-            answer={props.answer}
-            cancel={props.cancel}
-            t={t}
-            onClose={closeAttempt}
-            onSettled={settleAttempt}
-          />
-        )}
+      {failed !== null && <p className={css.error} role="alert">{t(failed === 'read' ? 'loadFailed' : 'startFailed')}</p>}
+      {attemptId !== null && (
+        <SignInAttempt
+          attemptId={attemptId}
+          key={flow.key}
+          poll={props.poll}
+          answer={props.answer}
+          cancel={props.cancel}
+          t={t}
+          onClose={closeAttempt}
+          onSettled={settleAttempt}
+        />
+      )}
     </div>
   )
 }

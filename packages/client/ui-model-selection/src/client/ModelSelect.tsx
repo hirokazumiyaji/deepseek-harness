@@ -455,11 +455,12 @@ export function ModelSelect(
   // fallback and hides the root pane's provider row.
   // A routed model names the provider serving the active window and marks it
   // automatic; outside every window the catalog provider stands unchanged.
-  const providerLabel = currentChoice === undefined
-    ? undefined
-    : activeRoute === undefined
+  let providerLabel: string | undefined
+  if (currentChoice !== undefined) {
+    providerLabel = activeRoute === undefined
       ? providerName(currentChoice.group)
       : `${groups.find(group => group.id === activeRoute.provider)?.name ?? activeRoute.provider} (${t('trigger.routing')})`
+  }
   const modelValue = providerLabel === undefined ? modelLabel : `${providerLabel} · ${modelLabel}`
   const showTeam = teamEnabled && !waiting
   const modelsIcon = <IconDataOutlineRegular size={16} />

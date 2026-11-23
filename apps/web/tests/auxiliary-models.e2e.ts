@@ -6,7 +6,7 @@ import { launchWebScaffold, watchConsole, webSnapshotMode } from './scaffold.ts'
 import { openSettings, PLUGIN_TOGGLE_SETTLE_MS } from './support.ts'
 
 it.skipIf(webSnapshotMode() === 'record')('edits task models in Plugins and keeps only the shared default in Models', async () => {
-  const packages = ['auto-review', 'timeline', 'cot-translation-bundle', 'session-titles-bundle'].map(name => ({
+  const packages = ['timeline', 'cot-translation-bundle', 'session-titles-bundle'].map(name => ({
     dir: fileURLToPath(new URL(`../../../packages/experimental/${name}`, import.meta.url)),
     enabled: name !== 'session-titles-bundle',
   }))
@@ -77,18 +77,15 @@ it.skipIf(webSnapshotMode() === 'record')('edits task models in Plugins and keep
   expect(await title.locator('button[aria-haspopup="menu"]').first().getAttribute('value')).toBe('primary')
   expect(await title.locator('button[aria-haspopup="menu"]').last().getAttribute('value')).toBe('')
 
-  const auto = 'experimental-auto-review'
-  const review = await open(auto, 'auto-review')
+  await panel.locator('[data-plugin-item="auxiliary-model:auto-review"]').getByRole('button', { name: 'Auto review' }).click()
+  const review = panel.locator('[data-plugin-item-detail="auxiliary-model:auto-review"] [data-auxiliary-slot="auto-review"]')
+    .locator('button[aria-haspopup="menu"]').first()
   expect(await review.getAttribute('value')).toBe('primary')
   const savedTitle = titles()
   await choose(review, 'Use auxiliary model')
   await expect.poll(() => reviews().value, settle).toEqual({ model: 'auxiliary' })
   expect(titles()).toEqual(savedTitle)
   expect(shared()).toEqual(initialDefault)
-  await toggle(auto, false)
-  await review.waitFor({ state: 'detached' })
-  await toggle(auto, true)
-  expect(await review.getAttribute('value')).toBe('auxiliary')
   expect(await (await open('timeline', 'timeline-report')).getAttribute('value')).toBe('auxiliary')
   expect(await (await open('experimental-cot-translation-bundle', 'translation')).getAttribute('value')).toBe('auxiliary')
 

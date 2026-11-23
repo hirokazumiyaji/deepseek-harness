@@ -161,6 +161,8 @@ export async function contextFixture(test: TestContext) {
     const patch = join(cwd, 'observer.patch.yml')
     await writeFile(patch, JSON.stringify([
       { id: 'session-title-llm', disabled: true },
+      // Computer use mounts only where a native provider exists, so its context would differ by test platform.
+      ...side === 'desktop' ? [{ id: 'ui-cua', disabled: true }] : [],
       { insert: [{ id: 'tool-parity-observer', name: observer,
         config: { output, cwd, directories: { '<cwd>': cwd, '<root>': root },
           ...(side === 'desktop' ? { preset: options.preset ?? 'standard', clientTimeZone: TIME_ZONE } : {}) } }] },

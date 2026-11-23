@@ -322,9 +322,8 @@ export function ModelReasoningEfforts(props: ModelReasoningEffortsProps): ReactN
           onChange={onReasoningChange}
         />
       </div>
-      {entries === undefined && !inheritsCatalog
-        ? null
-        : (
+      {(entries !== undefined || inheritsCatalog)
+        && (
           <label className={styles['modelField']}>
             <span className={styles['modelFieldLabel']}>{t('modelReasoningDefault')}</span>
             <select
@@ -340,11 +339,9 @@ export function ModelReasoningEfforts(props: ModelReasoningEffortsProps): ReactN
                 <option key={level} value={level}>{level}</option>
               ))}
             </select>
-            {defaultRefused
-              ? <p className={styles['error']}>{t('modelReasoningDefaultNotOffered')}</p>
-              : storedDefault === undefined
-                ? <span className={styles['advancedHint']}>{t('modelReasoningDefaultHint')}</span>
-                : null}
+            {defaultRefused && <p className={styles['error']}>{t('modelReasoningDefaultNotOffered')}</p>}
+            {!defaultRefused && storedDefault === undefined
+              && <span className={styles['advancedHint']}>{t('modelReasoningDefaultHint')}</span>}
           </label>
         )}
       {levelRows}

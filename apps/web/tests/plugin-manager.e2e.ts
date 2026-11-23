@@ -433,9 +433,9 @@ describe('web e2e: plugin manager', () => {
             facts.push(`${width}px: Version information gap = ${await gap()}px`)
           }
           await probe.setViewportSize({ width: 1440, height: 900 })
-          const autoReviewRow = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-auto-review"]')
-          await autoReviewRow.getByRole('button').first().click()
-          const singleTab = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-auto-review"]')
+          const pluginMarketRow = panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-plugin-market-bundle"]')
+          await pluginMarketRow.getByRole('button').first().click()
+          const singleTab = panel.locator('[data-plugin-detail="@deepseek-ai/dsh-experimental-plugin-market-bundle"]')
           await singleTab.locator('[data-plugin-preview] img').waitFor({ state: 'visible' })
           await expect.poll(() => singleTab.locator('[data-tabs]').getAttribute('data-tabs')).toBe('visible')
           expect(await singleTab.getByRole('tab').allTextContents()).toEqual(['设置'])
@@ -909,7 +909,7 @@ describe('web e2e: plugin manager', () => {
         expect(await welcome.evaluate((element, original) => element === original, welcomeNode)).toBe(true)
         expect(await artwork.evaluate((element, original) => element === original, artworkNode)).toBe(true)
         const loaded = await measureLanding()
-        expect(await basic.locator('[data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
+        expect(await basic.locator('[data-plugin-item]').count()).toBe(cuaSupported ? 6 : 5)
         const compare = (name: string, a: typeof loading.pageHeader, b: typeof loaded.pageHeader, axes: readonly (keyof typeof a)[] = ['x', 'y', 'width', 'height']) => {
           for (const axis of axes) {
             expect(Math.abs(a[axis] - b[axis]), `${width}px ${name}.${axis}: loading=${a[axis]}, loaded=${b[axis]}`).toBeLessThanOrEqual(0.5)
@@ -1300,7 +1300,7 @@ describe('web e2e: plugin manager', () => {
       .toBe(cuaSupported ? 1 : 0)
     // Profile bundles stay in Installed; configuration pages and offered bundles have their own groups.
     expect(await panel.locator('[data-mine-group="installed"] [data-plugin-package]').count()).toBe(2)
-    expect(await panel.locator('[data-mine-group="builtin"] [data-plugin-item]').count()).toBe(cuaSupported ? 5 : 4)
+    expect(await panel.locator('[data-mine-group="builtin"] [data-plugin-item]').count()).toBe(cuaSupported ? 6 : 5)
     expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-inspector"]').count()).toBe(0)
     expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-voice-input-bundle"]').getByRole('switch').count()).toBe(0)
     expect(await panel.locator('[data-plugin-package="@deepseek-ai/dsh-experimental-plugin-market-bundle"]').getByRole('switch').count()).toBe(0)
@@ -1342,7 +1342,6 @@ describe('web e2e: plugin manager', () => {
       ['@deepseek-ai/dsh-experimental-voice-input-bundle', 'false'],
       ['@deepseek-ai/dsh-read-aloud-bundle', 'false'],
       ['@deepseek-ai/dsh-experimental-plugin-market-bundle', 'false'],
-      ['@deepseek-ai/dsh-experimental-auto-review', 'false'],
       ['@deepseek-ai/dsh-experimental-forge-bundle', 'false'],
       ['@deepseek-ai/dsh-client-ui-connectors', 'false'],
       ['@deepseek-ai/dsh-experimental-inspector-profile', 'false'],
