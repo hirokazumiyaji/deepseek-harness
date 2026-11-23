@@ -1353,7 +1353,7 @@ const BASE_COMPOSITION = {
   title: 'DSH Base Composition',
   label: 'packages/bundle/base/cordis.patch.yml',
   config: 'packages/bundle/base/cordis.patch.yml',
-  summary: 'The dsh-base bundle patch shared by the web, headless, sdk, sdk-preset, and acp profiles; their mode bundles and user layers patch over it, while sdk-minimal owns a separate standalone tree.',
+  summary: 'The dsh-base bundle patch shared by the web, headless, tui, sdk, sdk-preset, and acp profiles; their mode bundles and user layers patch over it, while sdk-minimal owns a separate standalone tree.',
 }
 
 type AppExample = typeof BASE_COMPOSITION

@@ -23,7 +23,7 @@
     "tests/**/*.client.*"
   ],
   "references": [
-    { "path": "../../packages/experimental/auto-review" },
+    { "path": "../../packages/guard/auto-review" },
     {
       "path": "../../packages/client/store"
     },
